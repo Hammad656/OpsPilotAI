@@ -1,0 +1,10 @@
+# OpsPilot AI — repository instructions
+
+Read `SYSTEM_DESIGN.md` and `CODEX_PROMPTS.md` before editing. The specification is a design contract, not evidence that code exists. Implement only the explicitly requested milestone. Inspect current branch/status, preserve existing work and volumes, and document architectural decisions. If a dependency API differs from the contract, verify official docs, record an ADR, and implement the safest tested equivalent. No silent scope expansion.
+
+- Use locked compatible dependencies and pinned images; maintain Python and TypeScript typing, migrations, unit/integration/security tests, and exact setup docs.
+- Do not use unrestricted shell, host mounts, Docker socket, SSH, arbitrary URLs/SQL/PromQL, cluster-admin, or unrestricted agent tools. MCP diagnostics are read-only. The executor is isolated and only performs the typed demo-fault reset after independent approval, policy recheck and idempotency. A model cannot approve or execute.
+- Real logs, secrets, personal data, paid API calls, cloud provisioning, and automatic fallback to paid services are forbidden. Mock AI by default. Request explicit authorization for a bounded synthetic live smoke test and optional Kubernetes deployment. Keep remediation disabled by default. Never expose secret values.
+- Do not delete volumes, remove existing user data, force push, weaken security controls, hide errors or bypass failing tests. Test destructive or restart scenarios on disposable fixtures.
+- Implement and verify milestone-specific scripts, not placeholders. Run cumulative acceptance gates, check command exit codes and record actual evidence in `docs/verification/Mx.md`. Report PASS, FAIL or BLOCKED with reasons; distinguish mock tests from actual live provider results. Never claim deployment or tests not performed.
+- Stop after the requested milestone. Do not commit/push/merge or proceed to next phase without separate user authorization. Show diff summary and unresolved risks. Use normal workspace sandbox/approval settings.
